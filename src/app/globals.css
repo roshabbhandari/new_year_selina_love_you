@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #040711;
+  --bg-midnight: #0a1024;
+  --text-warm: #f8f5f0;
+  --text-muted: #b8b3aa;
+  --accent-gold: #e5c17b;
+  --accent-blush: #f2c6cf;
+}
+
+@theme inline {
+  --font-serif: var(--font-serif-display), Georgia, serif;
+  --font-letter: var(--font-serif-letter), Georgia, serif;
+  --font-sans: var(--font-sans-body), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-warm);
+}
+
+body {
+  font-family: var(--font-sans-body), system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 50% 0%, #0d1530 0%, #040711 65%);
+  color: var(--text-warm);
+}
+
+/* Subtle editorial paper texture for letter */
+.letter-surface {
+  background: linear-gradient(165deg, rgba(16, 22, 44, 0.85) 0%, rgba(9, 13, 28, 0.92) 100%);
+  box-shadow:
+    0 25px 60px -15px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 0 rgba(229, 193, 123, 0.14);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #040711;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 193, 123, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 193, 123, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
