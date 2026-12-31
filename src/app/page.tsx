@@ -28,7 +28,7 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#040711] text-[#f8f5f0]">
+    <div className="relative min-h-screen bg-[#120711] text-[#fdf6f9]">
       <NightSkyCanvas enableFireworks={entered} intensity="celebration" />
 
       <AnimatePresence>
