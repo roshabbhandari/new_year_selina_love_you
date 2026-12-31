@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Calendar, ImagePlus, Maximize2, X } from "lucide-react";
+import { Calendar, ImagePlus, Maximize2, Volume2, VolumeX, X } from "lucide-react";
 
 interface MomentItem {
   id: string;
@@ -51,6 +51,7 @@ const INITIAL_SLOTS: MomentItem[] = [
 export default function BeautifulMoments() {
   const [moments, setMoments] = useState<MomentItem[]>(INITIAL_SLOTS);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [unmutedIds, setUnmutedIds] = useState<Record<string, boolean>>({});
   const [activeUploadId, setActiveUploadId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -143,7 +144,7 @@ export default function BeautifulMoments() {
                     <video
                       src={item.src}
                       autoPlay
-                      muted
+                      muted={!unmutedIds[item.id]}
                       loop
                       playsInline
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -157,6 +158,25 @@ export default function BeautifulMoments() {
                     />
                   )}
                   <div className="absolute inset-0 flex items-center justify-center gap-3 bg-[#040711]/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    {item.mediaType === "video" && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setUnmutedIds((prev) => ({
+                            ...prev,
+                            [item.id]: !prev[item.id],
+                          }))
+                        }
+                        aria-label={unmutedIds[item.id] ? "Mute video" : "Unmute video"}
+                        className="rounded-full border border-white/25 bg-[#040711]/80 p-2.5 text-[#f8f5f0] transition-colors hover:border-[#e5c17b] hover:text-[#e5c17b]"
+                      >
+                        {unmutedIds[item.id] ? (
+                          <Volume2 className="h-4 w-4 text-[#e5c17b]" />
+                        ) : (
+                          <VolumeX className="h-4 w-4" />
+                        )}
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => setSelectedId(item.id)}
