@@ -7,6 +7,7 @@ import { Calendar, ImagePlus, Maximize2, X } from "lucide-react";
 interface MomentItem {
   id: string;
   src: string | null;
+  mediaType: "image" | "video";
   caption: string;
   date: string;
   tilt: string;
@@ -15,30 +16,34 @@ interface MomentItem {
 const INITIAL_SLOTS: MomentItem[] = [
   {
     id: "slot-1",
-    src: null,
-    caption: "A quiet moment",
-    date: "2027",
+    src: "/moments/photo-1.jpeg",
+    mediaType: "image",
+    caption: "Your effortless grace",
+    date: "June 2026",
     tilt: "sm:-rotate-2",
   },
   {
     id: "slot-2",
-    src: null,
-    caption: "Something worth remembering",
-    date: "2027",
+    src: "/moments/photo-2.jpeg",
+    mediaType: "image",
+    caption: "That unforgettable smile",
+    date: "June 2026",
     tilt: "sm:rotate-1",
   },
   {
     id: "slot-3",
-    src: null,
-    caption: "Golden hour",
-    date: "2027",
+    src: "/moments/video-1.mp4",
+    mediaType: "video",
+    caption: "Pure radiance",
+    date: "June 2026",
     tilt: "sm:-rotate-1",
   },
   {
     id: "slot-4",
-    src: null,
-    caption: "Looking ahead",
-    date: "2027",
+    src: "/moments/video-2.mp4",
+    mediaType: "video",
+    caption: "Moments that stay",
+    date: "June 2026",
     tilt: "sm:rotate-2",
   },
 ];
@@ -68,12 +73,17 @@ export default function BeautifulMoments() {
     const file = e.target.files?.[0];
     if (!file || !activeUploadId) return;
 
+    const isVideo = file.type.startsWith("video/");
     const reader = new FileReader();
     reader.onload = () => {
       const result = typeof reader.result === "string" ? reader.result : null;
       if (result) {
         setMoments((prev) =>
-          prev.map((m) => (m.id === activeUploadId ? { ...m, src: result } : m))
+          prev.map((m) =>
+            m.id === activeUploadId
+              ? { ...m, src: result, mediaType: isVideo ? "video" : "image" }
+              : m
+          )
         );
       }
     };
@@ -92,7 +102,7 @@ export default function BeautifulMoments() {
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/*"
+        accept="image/*,video/*"
         onChange={handleFileChange}
         className="hidden"
         aria-hidden="true"
@@ -112,7 +122,7 @@ export default function BeautifulMoments() {
           Beautiful Moments
         </h2>
         <p className="mx-auto mt-4 max-w-md text-sm font-light text-[#b8b3aa]">
-          Upload genuine photographs into these Polaroid frames and personalize each caption and date.
+          Click any frame to view full-screen, or personalize the captions and dates.
         </p>
       </motion.div>
 
@@ -129,12 +139,23 @@ export default function BeautifulMoments() {
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#040711]">
               {item.src ? (
                 <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.src}
-                    alt={item.caption || "Uploaded memory"}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  {item.mediaType === "video" ? (
+                    <video
+                      src={item.src}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={item.src}
+                      alt={item.caption || "Uploaded memory"}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  )}
                   <div className="absolute inset-0 flex items-center justify-center gap-3 bg-[#040711]/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                     <button
                       type="button"
@@ -147,7 +168,7 @@ export default function BeautifulMoments() {
                     <button
                       type="button"
                       onClick={() => triggerUpload(item.id)}
-                      aria-label="Replace photo"
+                      aria-label="Replace media"
                       className="rounded-full border border-white/25 bg-[#040711]/80 p-2.5 text-[#f8f5f0] transition-colors hover:border-[#e5c17b] hover:text-[#e5c17b]"
                     >
                       <ImagePlus className="h-4 w-4" />
@@ -164,7 +185,7 @@ export default function BeautifulMoments() {
                     <ImagePlus className="h-5 w-5" />
                   </div>
                   <span className="text-xs font-medium tracking-widest text-[#b8b3aa] uppercase">
-                    Add Photo
+                    Add Photo / Video
                   </span>
                 </button>
               )}
@@ -222,12 +243,22 @@ export default function BeautifulMoments() {
               onClick={(e) => e.stopPropagation()}
               className="flex max-h-[88vh] max-w-4xl flex-col items-center"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={selectedMoment.src}
-                alt={selectedMoment.caption}
-                className="max-h-[75vh] w-auto rounded-lg object-contain shadow-2xl"
-              />
+              {selectedMoment.mediaType === "video" ? (
+                <video
+                  src={selectedMoment.src}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="max-h-[75vh] w-auto rounded-lg object-contain shadow-2xl"
+                />
+              ) : (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={selectedMoment.src}
+                  alt={selectedMoment.caption}
+                  className="max-h-[75vh] w-auto rounded-lg object-contain shadow-2xl"
+                />
+              )}
               <div className="mt-4 text-center">
                 {selectedMoment.caption && (
                   <p className="font-serif text-xl italic text-[#f8f5f0]/90">

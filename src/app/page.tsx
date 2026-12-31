@@ -10,6 +10,7 @@ import HeroSection from "@/components/HeroSection";
 import PersonalLetter from "@/components/PersonalLetter";
 import InteractiveConstellation from "@/components/InteractiveConstellation";
 import BeautifulMoments from "@/components/BeautifulMoments";
+import AdmirationSection from "@/components/AdmirationSection";
 import WishesSection from "@/components/WishesSection";
 import RandomWishGenerator from "@/components/RandomWishGenerator";
 import WishLanterns from "@/components/WishLanterns";
@@ -50,6 +51,7 @@ export default function Home() {
             <PersonalLetter />
             <InteractiveConstellation />
             <BeautifulMoments />
+            <AdmirationSection />
             <WishesSection />
             <RandomWishGenerator />
             <WishLanterns />
