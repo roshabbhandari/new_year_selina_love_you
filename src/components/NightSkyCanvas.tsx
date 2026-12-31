@@ -102,7 +102,7 @@ export default function NightSkyCanvas({
 
     const render = () => {
       frameCount++;
-      ctx.fillStyle = "rgba(4, 7, 17, 0.24)";
+      ctx.fillStyle = "rgba(18, 7, 17, 0.24)";
       ctx.fillRect(0, 0, width, height);
 
       // Draw stars
@@ -167,7 +167,7 @@ export default function NightSkyCanvas({
     };
 
     // Initial clear
-    ctx.fillStyle = "#040711";
+    ctx.fillStyle = "#120711";
     ctx.fillRect(0, 0, width, height);
     render();
 
