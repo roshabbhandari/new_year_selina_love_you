@@ -4,15 +4,15 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Pencil, Play, RotateCcw } from "lucide-react";
 
-const DEFAULT_LETTER = `Another year is beginning, and I just wanted to take a moment to wish you something special.
+const DEFAULT_LETTER = `Happy New Year, Selina! ❤️
 
-I hope this year gives you countless reasons to smile, moments worth remembering, dreams worth chasing and happiness in the little things.
+I hope 2027 brings you happiness, success, endless smiles, and everything your heart wishes for.
 
-Whatever this year brings, I genuinely hope it brings out the best in you.
+I don't know what this year has planned for us, but a part of me will still hope our paths get closer again. I'll be patient, and I'll always wish the best for you.
 
-Keep being yourself, keep growing and never stop believing in the beautiful things ahead.
+Take care of yourself. Keep smiling.
 
-Happy New Year, Selina.`;
+**Love you. ❤️**`;
 
 const STORAGE_KEY = "selina-2027-letter";
 

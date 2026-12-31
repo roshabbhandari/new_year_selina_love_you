@@ -139,7 +139,7 @@ export default function ThreeMysteryGifts() {
                   <Gift className="h-9 w-9 text-[#e5c17b] transition-transform duration-300 group-hover:scale-110" />
                 )}
                 <span className="mt-3 text-xs tracking-[0.22em] text-[#b8b3aa] uppercase">
-                  {gift.opened ? "Opened" : gift.title}
+                  {gift.opened ? "Opened" : `${gift.title} • Click here`}
                 </span>
               </motion.div>
             </button>
